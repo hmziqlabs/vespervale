@@ -33,8 +33,12 @@ The split is deliberate: `demos/` stays readable and buildable, while `docs/` st
 
 ## Run a demo
 
+Requires Node 20.19 or newer. Each demo is self-contained, so run these commands inside the demo folder.
+
 ```bash
-cd demos/kimi && npm install && npm run dev
+cd demos/kimi
+npm install
+npm run dev
 ```
 
 Swap `kimi` for `sonnet`, `deepseek`, `subq`, or `haiku`. Vite prints the local URL.
