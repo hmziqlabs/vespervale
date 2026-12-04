@@ -2,7 +2,7 @@
 
 Five frontier agents, one Three.js brief, five very different valleys.
 
-**[Live comparison →](https://hmziqlabs.github.io/vespervale/)**
+**[Live comparison →](https://vespervale.hmziq.xyz/)**
 
 VESPERVALE is a same-brief agent experiment. Five models, each in its own harness, were asked to build a production-quality interactive valley caught between day and night: a hollow tree, a silver river, receding mountain ranges, birds, lanterns, fireflies, and a full day/night cycle. No human answered questions or reviewed intermediate work. The only input was a 22 KB `TASK.md`.
 
