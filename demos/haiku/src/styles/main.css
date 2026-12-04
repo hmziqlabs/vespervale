@@ -1,0 +1,328 @@
+/* VESPERVALE chrome: editorial hairlines etched over the scene. No cards, no glass. */
+:root {
+  color-scheme: dark;
+  --bone: #efe8d6;
+  --focus: #f0c46e;
+  --display: 'Instrument Serif', 'Iowan Old Style', Palatino, Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --chrome-fg: #161c1a;
+  --chrome-hair: rgba(22, 28, 26, 0.32);
+  --chrome-soft: rgba(22, 28, 26, 0.72);
+  --invert: var(--bone);
+  --scrim: rgba(236, 230, 212, 0.4);
+}
+body.scene-dusk {
+  --chrome-fg: #1f171b;
+  --chrome-hair: rgba(31, 23, 27, 0.36);
+  --chrome-soft: rgba(31, 23, 27, 0.74);
+  --scrim: rgba(54, 30, 36, 0.3);
+  --invert: #f6e8d8;
+}
+body.scene-night {
+  --chrome-fg: #ece4cf;
+  --chrome-hair: rgba(236, 228, 207, 0.3);
+  --chrome-soft: rgba(236, 228, 207, 0.74);
+  --scrim: rgba(3, 7, 13, 0.6);
+  --invert: #0a1220;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #0b1220;
+  color: var(--chrome-fg);
+  font-family: var(--mono);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: color 1.4s ease;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+body.is-ready #stage { cursor: grab; }
+body.is-ready #stage:active { cursor: grabbing; }
+
+.error {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font: 400 18px/1.5 var(--display);
+  color: var(--bone);
+  background: #0b1220;
+}
+.error[hidden] { display: none; }
+.error-text { position: fixed; inset: auto 24px 24px; color: var(--bone); font-family: var(--display); }
+
+/* Veil */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f3ecda;
+  background: linear-gradient(180deg, rgba(8, 12, 18, 0.14) 0%, rgba(8, 12, 18, 0.36) 55%, rgba(8, 12, 18, 0.64) 100%);
+  transition: opacity 1.4s ease;
+  /* Own compositor layer: without it the fade over the WebGL canvas drops the context on macOS. */
+  will-change: opacity;
+}
+.veil.is-leaving { opacity: 0; pointer-events: none; }
+.veil[hidden] { display: none; }
+.veil__inner { text-align: center; max-width: 780px; }
+.veil__kicker { margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.9; text-shadow: 0 1px 14px rgba(8, 12, 14, 0.85); }
+.veil__title {
+  margin: 18px 0 6px;
+  font: 400 clamp(56px, 11.5vw, 172px) / 0.92 var(--display);
+  letter-spacing: 0.075em;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.28);
+}
+.veil__tagline { margin: 0; font: italic 400 clamp(20px, 2.6vw, 30px) / 1.3 var(--display); opacity: 0.94; text-shadow: 0 1px 18px rgba(8, 12, 14, 0.6); }
+.btn-veil {
+  margin-top: 40px;
+  min-height: 48px;
+  padding: 16px 28px;
+  color: #f3ecda;
+  background: transparent;
+  border: 1px solid rgba(243, 236, 218, 0.72);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.btn-veil:hover { background: #f3ecda; color: #161c1a; }
+.veil__hint { margin: 22px 0 0; font: 400 11px/1.5 var(--mono); letter-spacing: 0.12em; color: rgba(243, 236, 218, 0.82); text-shadow: 0 1px 12px rgba(8, 12, 14, 0.7); }
+
+/* Masthead */
+.masthead {
+  position: fixed;
+  top: 24px;
+  left: 30px;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+.masthead__mark { margin: 0; font: 500 12px/1 var(--mono); letter-spacing: 0.44em; text-shadow: 0 1px 10px rgba(8, 12, 14, 0.75), 0 0 2px rgba(8, 12, 14, 0.55); }
+.masthead__status { margin: 10px 0 0; font: 400 10.5px/1.4 var(--mono); letter-spacing: 0.2em; color: var(--chrome-soft); text-shadow: 0 1px 10px rgba(8, 12, 14, 0.75); }
+
+/* Vertical time dial */
+.dial {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  z-index: 12;
+  width: 64px;
+  height: min(60vh, 520px);
+  transform: translateY(-50%);
+  transition: opacity 0.9s ease;
+}
+.dial:focus-visible { outline: none; }
+.dial:focus-visible .dial__track { outline: 2px solid var(--focus); outline-offset: 4px; }
+.dial__track { position: absolute; inset: 0; cursor: ns-resize; touch-action: none; }
+.dial__rule { position: absolute; right: 22px; top: 0; bottom: 0; width: 1px; background: var(--chrome-hair); }
+.dial__mark { position: absolute; right: 32px; transform: translateY(-50%); font: 400 10px/1 var(--mono); letter-spacing: 0.12em; color: var(--chrome-soft); }
+.dial__knob {
+  position: absolute;
+  right: 16px;
+  width: 13px;
+  height: 13px;
+  margin-top: -6.5px;
+  border: 1.5px solid var(--chrome-fg);
+  border-radius: 50%;
+  background: var(--invert);
+}
+.dial__label {
+  position: absolute;
+  right: 40px;
+  transform: translateY(-50%);
+  font: 400 15px/1 var(--display);
+  white-space: nowrap;
+  transition: top 0.2s linear;
+}
+
+/* Bottom rail */
+.rail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  display: grid;
+  gap: 12px;
+  padding: 44px 28px 20px;
+  background: linear-gradient(to top, var(--scrim) 0%, rgba(0, 0, 0, 0) 100%);
+  transition: opacity 0.9s ease, transform 0.6s ease;
+}
+.rail__tuck { display: none; }
+.rail__body { display: grid; gap: 12px; }
+.rail__row { display: flex; align-items: center; gap: 14px; }
+.rail__row--tools { flex-wrap: wrap; }
+.rail__clockwrap { display: grid; gap: 6px; min-width: 96px; }
+.rail__clock { font: 400 34px / 1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.rail__phase { font: 400 10.5px / 1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--chrome-soft); white-space: nowrap; }
+.rail__scrub { position: relative; flex: 1 1 auto; min-width: 140px; padding-bottom: 16px; }
+.rail__scrub input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.rail__scrub input::-webkit-slider-runnable-track { height: 1px; background: var(--chrome-fg); opacity: 0.8; }
+.rail__scrub input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 1.5px solid var(--chrome-fg);
+  border-radius: 50%;
+  background: var(--invert);
+}
+.rail__scrub input::-moz-range-track { height: 1px; background: var(--chrome-fg); }
+.rail__scrub input::-moz-range-thumb { width: 14px; height: 14px; border: 1.5px solid var(--chrome-fg); border-radius: 50%; background: var(--invert); }
+.rail__scrub input:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+.rail__ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; }
+.rail__ticks span {
+  position: absolute;
+  left: calc(var(--p) * 1%);
+  transform: translateX(-50%);
+  font: 400 9.5px / 1 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--chrome-soft);
+}
+
+.seg { display: inline-flex; border: 1px solid var(--chrome-hair); }
+.seg__btn, .tool {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  color: var(--chrome-fg);
+  background: transparent;
+  font: 500 11.5px / 1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.seg__btn { border: 0; }
+.seg__btn + .seg__btn { border-left: 1px solid var(--chrome-hair); }
+.tool { border: 1px solid var(--chrome-hair); }
+.seg--small .seg__btn { min-width: 58px; }
+.seg__btn:hover, .tool:hover { background: var(--chrome-hair); }
+.seg__btn[aria-pressed='true'], .tool[aria-pressed='true'] { background: var(--chrome-fg); color: var(--invert); }
+.seg__btn:focus-visible, .tool:focus-visible, .btn-veil:focus-visible, .rail__tuck:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Labels and hints */
+.tree-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  pointer-events: none;
+  white-space: nowrap;
+  font: italic 400 20px / 1 var(--display);
+  color: #f6efdc;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: transform;
+}
+.tree-label.is-on { opacity: 0.95; }
+.photo-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 13;
+  margin: 0;
+  transform: translateX(-50%);
+  font: 400 11px / 1 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f0e8d4;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+.photo-hint.is-on { opacity: 0.9; }
+
+/* Idle fade and photo mode */
+body.is-idle .masthead, body.is-idle .dial, body.is-idle .rail { opacity: 0.32; }
+body.is-photo .masthead, body.is-photo .dial, body.is-photo .rail, body.ui-hidden .masthead, body.ui-hidden .dial, body.ui-hidden .rail {
+  opacity: 0;
+  pointer-events: none;
+}
+body.is-photo .tree-label { opacity: 0 !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Narrow screens: the dial folds into a bottom sheet that can be tucked away */
+@media (max-width: 720px) {
+  .masthead { top: 16px; left: 18px; }
+  .masthead__mark { font-size: 11px; letter-spacing: 0.36em; }
+  .masthead__status { font-size: 9.5px; }
+  .dial { display: none; }
+  .rail {
+    gap: 8px;
+    padding: 24px 12px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--scrim) 62%, rgba(0, 0, 0, 0) 100%);
+  }
+  .rail__tuck {
+    display: inline-flex;
+    justify-self: end;
+    min-height: 44px;
+    padding: 0 14px;
+    color: var(--chrome-fg);
+    background: transparent;
+    border: 1px solid var(--chrome-hair);
+    font: 500 11px / 1 var(--mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .rail__body { gap: 8px; }
+  .rail__row--main { flex-wrap: wrap; row-gap: 10px; }
+  .rail__scrub { order: 3; flex-basis: 100%; min-width: 0; }
+  .rail__clock { font-size: 30px; }
+  .rail__row--tools { gap: 8px; }
+  .rail.is-tucked .rail__body { display: none; }
+  .rail.is-tucked { padding-top: 14px; }
+  .veil__hint { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media (max-width: 720px) {
+  .veil__kicker { letter-spacing: 0.2em; }
+}

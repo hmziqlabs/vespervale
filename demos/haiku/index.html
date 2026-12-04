@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="VESPERVALE: an interactive, procedurally generated valley caught between day and night. Where the day learns to sleep." />
+    <meta name="theme-color" content="#0b1424" />
+    <meta name="color-scheme" content="dark light" />
+    <title>VESPERVALE: where the day learns to sleep</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1424'/%3E%3Ccircle cx='21' cy='12' r='6' fill='%23efe8d6'/%3E%3Cpath d='M0 24 Q10 16 18 22 T32 20 V32 H0Z' fill='%234f6b48'/%3E%3C/svg%3E" />
+  </head>
+  <body class="scene-day">
+    <canvas id="stage" aria-label="VESPERVALE valley scene. Drag to orbit, scroll or pinch to zoom, double-click to reset the view."></canvas>
+    <noscript><p class="error-text">VESPERVALE needs JavaScript and WebGL 2.</p></noscript>
+
+    <div class="error" id="error" hidden></div>
+
+    <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-title" aria-describedby="veil-tagline">
+      <div class="veil__inner">
+        <p class="veil__kicker">A valley at the edge of an old forest</p>
+        <h1 class="veil__title" id="veil-title">VESPERVALE</h1>
+        <p class="veil__tagline" id="veil-tagline"><em>Where the day learns to sleep.</em></p>
+        <button class="btn-veil" id="enter" type="button">Enter the valley</button>
+        <p class="veil__hint">Drag to orbit &middot; Space turns day to night &middot; Enter to begin</p>
+      </div>
+    </div>
+
+    <header class="masthead" id="masthead">
+      <p class="masthead__mark">VESPERVALE</p>
+      <p class="masthead__status">45.2&deg;N &middot; THE LOOM</p>
+    </header>
+
+    <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Time of day" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="24" aria-valuenow="17.67" aria-valuetext="17:40, Golden hour">
+      <div class="dial__track" id="dial-track">
+        <span class="dial__rule" aria-hidden="true"></span>
+        <span class="dial__mark" style="top:0%" aria-hidden="true">00</span>
+        <span class="dial__mark" style="top:25%" aria-hidden="true">06</span>
+        <span class="dial__mark" style="top:50%" aria-hidden="true">12</span>
+        <span class="dial__mark" style="top:75%" aria-hidden="true">18</span>
+        <span class="dial__mark" style="top:100%" aria-hidden="true">24</span>
+        <span class="dial__label" id="dial-label" aria-hidden="true">17:40</span>
+        <span class="dial__knob" id="dial-knob" style="top:73.6%" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <nav class="rail" id="rail" aria-label="Valley controls">
+      <button class="rail__tuck" id="btn-tuck" type="button" aria-expanded="true" aria-controls="rail-body">Controls</button>
+      <div class="rail__body" id="rail-body">
+        <div class="rail__row rail__row--main">
+          <div class="seg" role="group" aria-label="Day or night">
+            <button class="seg__btn" id="btn-day" type="button" aria-pressed="false">Day</button>
+            <button class="seg__btn" id="btn-night" type="button" aria-pressed="false">Night</button>
+          </div>
+          <div class="rail__clockwrap">
+            <output class="rail__clock" id="clock" for="scrub">17:40</output>
+            <span class="rail__phase" id="phase">Golden hour</span>
+          </div>
+          <div class="rail__scrub">
+            <label class="sr-only" for="scrub">Time of day</label>
+            <input id="scrub" type="range" min="0" max="24" step="0.01" value="17.67" />
+            <div class="rail__ticks" aria-hidden="true">
+              <span style="--p:0">00</span><span style="--p:25">06</span><span style="--p:50">12</span><span style="--p:75">18</span><span style="--p:100">24</span>
+            </div>
+          </div>
+        </div>
+        <div class="rail__row rail__row--tools">
+          <button class="tool" id="btn-auto" type="button" aria-pressed="false">Auto cycle</button>
+          <div class="seg seg--small" role="group" aria-label="Render quality">
+            <button class="seg__btn" data-q="auto" type="button" aria-pressed="true">Auto</button>
+            <button class="seg__btn" data-q="high" type="button" aria-pressed="false">High</button>
+            <button class="seg__btn" data-q="low" type="button" aria-pressed="false">Low</button>
+          </div>
+          <button class="tool" id="btn-sound" type="button" aria-pressed="false">Sound off</button>
+          <button class="tool" id="btn-reset" type="button">Reset view</button>
+          <button class="tool" id="btn-photo" type="button" aria-keyshortcuts="H">Photo</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="tree-label" id="tree-label" aria-hidden="true">the Hollow Tree</div>
+    <p class="photo-hint" id="photo-hint" role="status">Press H to return</p>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

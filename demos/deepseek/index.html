@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1112" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070d0e'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f1e9d7'%3EV%3C/text%3E%3C/svg%3E" />
+    <title>VESPERVALE — Where the day learns to sleep</title>
+    <meta
+      name="description"
+      content="An interactive, procedural valley caught between day and night. The Hollow Tree, the silver Loom, and five ranges fading into dusk."
+    />
+  </head>
+  <body class="is-veiled">
+    <main id="app">
+      <canvas id="valley" aria-label="An interactive three-dimensional valley at dusk. Use the controls to move through the hours." tabindex="-1"></canvas>
+      <div class="edge-vignette" aria-hidden="true"></div>
+
+      <div class="veil" id="veil">
+        <div class="veil__scrim" aria-hidden="true"></div>
+        <div class="veil__top micro">
+          <span>45.2°N</span><span class="dot" aria-hidden="true">·</span><span>THE LOOM</span>
+        </div>
+        <div class="veil__content">
+          <p class="eyebrow">A living valley at the edge of the old forest</p>
+          <h1 class="wordmark">VESPERVALE</h1>
+          <p class="tagline"><em>Where the day learns to sleep.</em></p>
+          <button class="enter" id="enter" type="button">
+            <span class="enter__mark" aria-hidden="true"></span>
+            <span>Enter the valley</span>
+            <span class="enter__hint micro" aria-hidden="true">return ↵</span>
+          </button>
+        </div>
+        <div class="veil__foot micro">
+          <span>A procedural landscape</span>
+          <span class="veil__foot-right"><span class="pulse"></span> Sound asleep</span>
+        </div>
+      </div>
+
+      <header class="masthead hud" id="masthead">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">V</span>
+          <span class="brand__name">VESPERVALE</span>
+        </div>
+        <div class="brand__sub micro">45.2°N <span class="dot">·</span> THE LOOM</div>
+      </header>
+
+      <div class="clock hud" id="clock" aria-hidden="true">
+        <span class="clock__time" id="clockTime">17:40</span>
+        <span class="clock__phase micro" id="clockPhase">Golden hour</span>
+      </div>
+
+      <aside class="dial hud" id="dial" aria-label="Time of day dial">
+        <div class="dial__track" id="dialTrack">
+          <div class="dial__progress" id="dialProgress"></div>
+          <div class="dial__ticks" aria-hidden="true">
+            <span style="top:0%"></span><span style="top:25%"></span><span style="top:50%"></span><span style="top:75%"></span><span style="top:100%"></span>
+          </div>
+          <div class="dial__orb" id="dialOrb" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="dial__labels micro" aria-hidden="true">
+          <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+        </div>
+      </aside>
+
+      <div class="tree-label" id="treeLabel" aria-hidden="true"><span class="tree-label__rule"></span>the Hollow Tree</div>
+      <div class="photo-hint micro" id="photoHint" aria-hidden="true">press <kbd>H</kbd> to return</div>
+
+      <footer class="rail hud" id="rail">
+        <div class="rail__topline" aria-hidden="true"></div>
+        <div class="rail__inner">
+          <div class="rail__group rail__group--mode">
+            <span class="rail__label micro">Light</span>
+            <div class="mode" role="group" aria-label="Time of day mode">
+              <button type="button" class="mode__btn is-active" id="dayBtn" aria-pressed="true">Day</button>
+              <span class="mode__rule" aria-hidden="true"></span>
+              <button type="button" class="mode__btn" id="nightBtn" aria-pressed="false">Night</button>
+            </div>
+          </div>
+
+          <div class="rail__group rail__group--time">
+            <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24" aria-valuenow="17.7" aria-valuetext="17:40, golden hour">
+              <div class="scrub__rail">
+                <div class="scrub__fill" id="scrubFill"></div>
+                <div class="scrub__thumb" id="scrubThumb"></div>
+                <div class="scrub__ticks" aria-hidden="true">
+                  <span style="left:0%"></span><span style="left:25%"></span><span style="left:50%"></span><span style="left:75%"></span><span style="left:100%"></span>
+                </div>
+              </div>
+              <div class="scrub__legend micro" aria-hidden="true">
+                <span>midnight</span><span>dawn</span><span>noon</span><span>dusk</span><span>midnight</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail__group rail__group--aux">
+            <button type="button" class="micro-btn" id="autoBtn" aria-pressed="false"><span class="micro-btn__dot"></span>Auto cycle</button>
+            <button type="button" class="micro-btn" id="qualityBtn" aria-label="Rendering quality">Quality <span id="qualityValue">Auto</span></button>
+            <button type="button" class="micro-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle ambient sound">Sound <span id="soundValue">Off</span></button>
+            <button type="button" class="micro-btn rail__tuck" id="tuckBtn" aria-label="Hide controls">
+              <span class="tuck-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <button type="button" class="ui-reveal micro" id="uiReveal" aria-label="Show controls">Controls</button>
+
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

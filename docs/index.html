@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VESPERVALE — compare five builds</title>
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #11151d; --ink: #e9e4d8; --dim: #a49f92; --faint: #6c685f;
+    --ember: #d9a066; --moon: #b8c6e0; --rule: rgba(233,228,216,.16); --ok: #9ab88a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); }
+  header { padding: 22px 24px 16px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  header .brand { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  header h1 { margin: 0; font-weight: 400; font-size: clamp(24px, 4vw, 42px); letter-spacing: -.02em; }
+  header .meta { font-family: var(--mono); font-size: 10px; color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--rule); background: var(--panel); position: sticky; top: 0; z-index: 5; }
+  button { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); background: transparent; border: 1px solid var(--rule); padding: 8px 11px; cursor: pointer; }
+  button:hover { color: var(--ink); border-color: var(--faint); }
+  button.active { color: var(--bg); background: var(--ember); border-color: var(--ember); }
+  .wrap { padding: 18px 24px 32px; }
+  .stage { border: 1px solid var(--rule); background: #000; aspect-ratio: 16 / 9; width: 100%; position: relative; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .hint { font-family: var(--mono); font-size: 10px; color: var(--faint); margin: 8px 0 18px; letter-spacing: .04em; }
+  .hint a { color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 10px; line-height: 1.5; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--ember); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  td.num { text-align: right; white-space: nowrap; }
+  .note { color: var(--faint); font-size: 13px; max-width: 75ch; line-height: 1.6; margin: 0 0 16px; }
+  @media (max-width: 700px) { header { display: block; } .bar { padding: 10px 12px; } .wrap { padding: 12px; } table { font-size: 9px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">Vespervale / five builds</div>
+    <h1>Compare the valley</h1>
+  </div>
+  <div class="meta">Same 22 KB brief · one iframe at a time</div>
+</header>
+
+<div class="bar" id="bar">
+  <button data-key="kimi" class="active">Kimi 9.0</button>
+  <button data-key="sonnet">Sonnet 8.1</button>
+  <button data-key="deepseek">DeepSeek 7.8</button>
+  <button data-key="subq">SubQ 7.4</button>
+  <button data-key="haiku">Haiku 7.1</button>
+  <button id="open" type="button">Open full tab ↗</button>
+</div>
+
+<div class="wrap">
+  <p class="note">The iframe runs one live WebGL scene at a time. Switch builds to compare orbit, day/night, tree click and UI without five contexts fighting for the GPU. The five builds are bundled under <code>./demos/&lt;slug&gt;/</code>. This comparison page is hosted on GitHub Pages from the repository's <code>docs/</code> directory.</p>
+  <div class="stage"><iframe id="stage" title="VESPERVALE build preview" allow="fullscreen" src="./demos/kimi/"></iframe></div>
+  <p class="hint" id="hint">Kimi K3.1 Pro · OpenCode Go · 41m47s · 54 draw calls · 178k triangles · 59-60 fps · <a href="./demos/kimi/" target="_blank" rel="noreferrer">open direct</a></p>
+
+  <table>
+    <thead><tr><th>Build</th><th>Harness / effort</th><th class="num">Score</th><th class="num">Time</th><th class="num">List cost</th><th>Known issue</th></tr></thead>
+    <tbody>
+      <tr><td>Kimi K3.1 Pro</td><td>OpenCode Go · max</td><td class="num">9.0</td><td class="num">41m47s</td><td class="num">$4.02</td><td>completed, docs</td></tr>
+      <tr><td>Sonnet 5.5</td><td>Claude Code · medium</td><td class="num">8.1</td><td class="num">41m31s</td><td class="num">$4.21</td><td>pines hide ranges</td></tr>
+      <tr><td>DeepSeek V4.1 Flash</td><td>OpenCode Go · max</td><td class="num">7.8</td><td class="num">1h4m</td><td class="num">$0.32</td><td>banded water</td></tr>
+      <tr><td>SubQ Savant 1.4</td><td>Pi · high</td><td class="num">7.4</td><td class="num">18+ rounds</td><td class="num">$0.23</td><td>bare tree, pale river</td></tr>
+      <tr><td>Haiku 5.5</td><td>Claude Code · max</td><td class="num">7.1</td><td class="num">32m + quota</td><td class="num">$0.97-4.84</td><td>8-13 fps</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const builds = {
+  kimi:    { url: "./demos/kimi/", label: "Kimi K3.1 Pro · OpenCode Go · 41m47s · 54 draw calls · 178k triangles · 59-60 fps" },
+  sonnet:  { url: "./demos/sonnet/", label: "Sonnet 5.5 · Claude Code · 41m31s · 42 draw calls · about 520k triangles · 48-60 fps" },
+  deepseek:{ url: "./demos/deepseek/", label: "DeepSeek V4.1 Flash · OpenCode Go · 1h4m · 59-60 fps at High" },
+  subq:    { url: "./demos/subq/", label: "SubQ Savant 1.4 · Pi · 18+ rounds · 40 draw calls · 470k triangles · 60 fps" },
+  haiku:   { url: "./demos/haiku/", label: "Haiku 5.5 · Claude Code · 32m + quota · 8-13 fps · all docs, run incomplete" }
+};
+const stage = document.getElementById("stage");
+const hint = document.getElementById("hint");
+const open = document.getElementById("open");
+let current = "kimi";
+function select(key) {
+  current = key;
+  const b = builds[key];
+  stage.src = b.url;
+  hint.innerHTML = b.label + ' · <a href="' + b.url + '" target="_blank" rel="noreferrer">open direct</a>';
+  document.querySelectorAll("#bar button[data-key]").forEach(x => x.classList.toggle("active", x.dataset.key === key));
+}
+document.querySelectorAll("#bar button[data-key]").forEach(btn => btn.addEventListener("click", () => select(btn.dataset.key)));
+open.addEventListener("click", () => window.open(builds[current].url, "_blank", "noopener"));
+select("kimi");
+</script>
+</body>
+</html>

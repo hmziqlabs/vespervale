@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1220" />
+    <meta name="description" content="VESPERVALE — Where the day learns to sleep. An interactive procedural valley between day and night." />
+    <title>VESPERVALE — Where the day learns to sleep</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230a1220'/%3E%3Cpath d='M16 6a10 10 0 1 0 10 10 8 8 0 0 1-10-10z' fill='%23e9c48a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CU_Z-S7J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-WmhFQfqR.css">
+  </head>
+  <body data-ui="veil" data-phase="dusk">
+    <canvas id="stage" role="img" aria-label="A procedural valley with a hollow tree beside a silver river, mountains receding into haze, and a sky moving between day and night."></canvas>
+
+    <div class="scrim scrim-top" aria-hidden="true"></div>
+    <div class="scrim scrim-bottom" aria-hidden="true"></div>
+
+    <div class="chrome" id="chrome">
+      <header class="masthead">
+        <a class="mark" href="#" aria-label="VESPERVALE">VESPERVALE</a>
+        <p class="status"><span>45.2°N</span><i aria-hidden="true">·</i><span>THE LOOM</span><i aria-hidden="true">·</i><span id="status-clock">17:40</span></p>
+      </header>
+
+      <p class="hint" id="hint">Drag to look <i>·</i> scroll to zoom <i>·</i> touch the tree</p>
+
+      <div class="dial" id="dial" aria-label="Time of day dial">
+        <span class="dial-cap">00</span>
+        <div class="dial-track" id="dial-track">
+          <div class="dial-ticks" aria-hidden="true"></div>
+          <span class="dial-label" style="top:25%">DAWN</span>
+          <span class="dial-label" style="top:50%">NOON</span>
+          <span class="dial-label" style="top:75%">DUSK</span>
+          <button class="dial-handle" id="dial-handle" role="slider" aria-label="Time of day" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="24" aria-valuenow="17.7" aria-valuetext="17:40"><span></span></button>
+        </div>
+        <span class="dial-cap">24</span>
+      </div>
+
+      <section class="rail" id="rail" aria-label="Valley controls">
+        <button class="tuck" id="tuck" aria-expanded="true" aria-controls="rail-body" aria-label="Tuck away controls"><span></span></button>
+        <div class="rail-body" id="rail-body">
+          <button class="dn" id="daynight" aria-label="Switch to night"><span class="dn-glyph" aria-hidden="true"></span><span class="dn-text" id="dn-text">Night</span></button>
+          <div class="readout" aria-live="off"><output id="clock" for="scrub">17:40</output><span id="phase">Golden hour</span></div>
+          <div class="scrub">
+            <input id="scrub" type="range" min="0" max="24" step="0.01" value="17.67" aria-label="Time of day, hours" />
+            <div class="scrub-ticks" aria-hidden="true">
+              <i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i>
+            </div>
+            <div class="scrub-labels" aria-hidden="true"><span style="left:0">MIDNIGHT</span><span style="left:25%">DAWN</span><span style="left:50%">NOON</span><span style="left:75%">DUSK</span><span style="left:100%">MIDNIGHT</span></div>
+          </div>
+          <div class="opts">
+            <button class="opt" id="auto" aria-pressed="false">Auto cycle</button>
+            <div class="seg" role="group" aria-label="Quality">
+              <button data-q="auto" aria-pressed="true">Auto</button>
+              <button data-q="high" aria-pressed="false">High</button>
+              <button data-q="low" aria-pressed="false">Low</button>
+            </div>
+            <button class="opt" id="sound" aria-pressed="false" aria-label="Ambient sound">Sound off</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tree-label" id="tree-label" aria-hidden="true">the Hollow Tree</div>
+    <div class="photo-hint" id="photo-hint" aria-live="polite">press H to return</div>
+
+    <div class="veil" id="veil" role="dialog" aria-modal="false" aria-labelledby="veil-title">
+      <div class="veil-inner">
+        <p class="veil-kicker">45.2°N · THE LOOM</p>
+        <h1 id="veil-title">VESPERVALE</h1>
+        <p class="veil-tag">Where the day learns to sleep.</p>
+        <button class="enter" id="enter"><span>ENTER THE VALLEY</span><svg viewBox="0 0 40 8" aria-hidden="true"><path d="M0 4h38M34 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+        <p class="veil-key">or press <kbd>Enter</kbd></p>
+      </div>
+      <p class="veil-load" id="veil-load">the valley is waking…</p>
+    </div>
+
+    <noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center;color:#eee;font-family:serif">VESPERVALE needs JavaScript and WebGL2.</p></noscript>
+  </body>
+</html>
